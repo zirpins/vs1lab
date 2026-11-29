@@ -58,15 +58,15 @@ Die CSS Datei aus Aufgabe 1 muss auch angepasst werden, um die Kartendarstellung
 Fügen Sie folgende **neue Regel** in die CSS Datei ein:
 
 ```CSS
-#map { 
+#map {
    height: 500px;
  }
 ```
 
 ### 2.1.4 Javascript testen
 
-  Nun können sie testen, ob die Vorbereitung erfolgreich war. Öffnen Sie die Datei `Aufgabe2/gta_v2/public/index.html` im **Browser**. Es sollte ein **Alert-Fenster** erscheinen. Dadurch sehen sie, dass das zugehörige Skript ausgeführt wird. 
-  
+  Nun können sie testen, ob die Vorbereitung erfolgreich war. Öffnen Sie die Datei `Aufgabe2/gta_v2/public/index.html` im **Browser**. Es sollte ein **Alert-Fenster** erscheinen. Dadurch sehen sie, dass das zugehörige Skript ausgeführt wird.
+
   Sie sollten auch die **JavaScript Konsole** im Browser öffnen und auf Fehler prüfen.
 
 ## 2.2. Teilaufgaben

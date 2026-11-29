@@ -14,14 +14,14 @@ const express = require('express');
 const router = express.Router();
 
 /**
- * The module "geotag" exports a class GeoTagStore. 
+ * The module "geotag" exports a class GeoTagStore.
  * It represents geotags.
  */
 // eslint-disable-next-line no-unused-vars
 const GeoTag = require('../models/geotag');
 
 /**
- * The module "geotag-store" exports a class GeoTagStore. 
+ * The module "geotag-store" exports a class GeoTagStore.
  * It provides an in-memory store for geotag objects.
  */
 // eslint-disable-next-line no-unused-vars
@@ -58,7 +58,6 @@ router.get('/', (req, res) => {
 
 // TODO: ... your code here ...
 
-
 /**
  * Route '/api/geotags' for HTTP 'POST' requests.
  * (https://expressjs.com/en/4x/api/application/#apppost)
@@ -72,7 +71,6 @@ router.get('/', (req, res) => {
 
 // TODO: ... your code here ...
 
-
 /**
  * Route '/api/geotags/:id' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)
@@ -85,23 +83,21 @@ router.get('/', (req, res) => {
 
 // TODO: ... your code here ...
 
-
 /**
  * Route '/api/geotags/:id' for HTTP 'PUT' requests.
  * (https://expressjs.com/en/4x/api/application/#appput)
  *
  * Requests contain the ID of a tag in the path.
  * (https://expressjs.com/en/4x/api/request/#reqparams)
- * 
+ *
  * Requests contain a GeoTag as JSON in the body.
  * (https://expressjs.com/en/4x/api/request/#reqbody)
  *
  * Changes the tag with the corresponding ID to the sent value.
- * The updated resource is rendered as JSON in the response. 
+ * The updated resource is rendered as JSON in the response.
  */
 
 // TODO: ... your code here ...
-
 
 /**
  * Route '/api/geotags/:id' for HTTP 'DELETE' requests.

@@ -38,3 +38,4 @@ function restrict(req, res, next) {
         next(new Error('Wrong uname/pwd'));
     }
 }
+}

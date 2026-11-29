@@ -7,4 +7,5 @@ const ret = tmp_fun({
   names: ['foo', 'bar', 'baz']
 });
 
+
 console.log(ret);

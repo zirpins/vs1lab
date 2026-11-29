@@ -4,14 +4,14 @@
 
 // This script is executed when the browser loads index.html.
 
-// "console.log" writes to the browser's console. 
+// "console.log" writes to the browser's console.
 // The console window must be opened explicitly in the browser.
 // Try to find this output in the browser...
 console.log("The geoTagging script is going to start...");
 
 // Here the API used for geolocations is selected
 // The following declaration is a 'mockup' that always works and returns a fixed position.
-const GEOLOCATION_API = {
+let GEOLOCATION_API = {
     getCurrentPosition(onsuccess) {
         onsuccess({
             "coords": {
@@ -54,8 +54,8 @@ class LocationHelper {
 
    /**
     * Create LocationHelper instance if coordinates are known.
-    * @param {string} latitude 
-    * @param {string} longitude 
+    * @param {string} latitude
+    * @param {string} longitude
     */
    constructor(latitude, longitude) {
        this.#latitude = (parseFloat(latitude)).toFixed(5);
@@ -129,7 +129,7 @@ class MapManager {
         for (const tag of tags) {
             L.marker([tag.latitude,tag.longitude])
                 .bindPopup(tag.name)
-                .addTo(this.#markers);  
+                .addTo(this.#markers);
         }
     }
 }
@@ -141,7 +141,36 @@ class MapManager {
  */
 // ... your code here ...
 
-// Wait for the page to fully load its DOM content, then call updateLocation
+function updateLocation() {
+    //aktuelle Position bestimmen
+    LocationHelper.findLocation((helper) => {
+        const lat = helper.latitude;
+        const lon = helper.longitude;
+
+        // Teilaufgabe 1: Koordinaten in beide Formulare eintragen (versteckte durch value= auch gefunden)
+        document.getElementById("taggingLatitude").value = lat;
+        document.getElementById("taggingLongitude").value = lon;
+        document.getElementById("discoveryLatitude").value = lat;
+        document.getElementById("discoveryLongitude").value = lon;
+
+        // Teilaufgabe 2: Karte anzeigen
+        const mapManager = new MapManager();
+        mapManager.initMap(lat, lon);
+        mapManager.updateMarkers(lat, lon);
+
+        // Platzhalter per DOM entfernen
+        document.getElementById("mapView").remove();
+        document.querySelector("#map span").remove();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", updateLocation);
+
+
+
+/**  Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     alert("Please change the script 'geotagging.js'");
+
 });
+*/
