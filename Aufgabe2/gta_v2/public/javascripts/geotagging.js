@@ -141,6 +141,32 @@ class MapManager {
  */
 // ... your code here ...
 
+function updateLocation() {
+    LocationHelper.findLocation((helper) => {
+        const lat = helper.latitude;
+        const lon = helper.longitude;
+
+        // Teilaufgabe 1: Koordinaten in beide Formulare eintragen
+        document.getElementById("taggingLatitude").value = lat;
+        document.getElementById("taggingLongitude").value = lon;
+        document.getElementById("discoveryLatitude").value = lat;
+        document.getElementById("discoveryLongitude").value = lon;
+
+        // Teilaufgabe 2: Karte anzeigen
+        const mapManager = new MapManager();
+        mapManager.initMap(lat, lon);
+        mapManager.updateMarkers(lat, lon);
+
+        // Platzhalter per DOM entfernen
+        document.getElementById("mapView").remove();
+        document.querySelector("#map span").remove();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", updateLocation);
+
+
+
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     alert("Please change the script 'geotagging.js'");
