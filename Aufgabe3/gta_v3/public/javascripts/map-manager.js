@@ -1,12 +1,12 @@
-// File origin: VS1LAB A2 
+// File origin: VS1LAB A2
 
 /**
  * from VS1LAB A3
- * 
+ *
  * A class to help using the Leaflet map service.
  */
- // eslint-disable-next-line no-unused-vars
- class MapManager {
+// eslint-disable-next-line no-unused-vars
+class MapManager {
 
     #map
     #defaultIcon
@@ -22,7 +22,7 @@
            shadowSize: [41, 41]
         });
     }
-    
+
     /**
     * Initialize a Leaflet map
     * @param {number} latitude The map center latitude
@@ -32,10 +32,10 @@
     initMap(latitude, longitude, zoom = 18) {
         // set up dynamic Leaflet map
         this.#map = L.map('map').setView([latitude, longitude], zoom);
-        var mapLink = '<a href="http://openstreetmap.org">OpenStreetMap</a>';
+        const mapLink = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
         L.tileLayer(
-            'http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; ' + mapLink + ' Contributors'}).addTo(this.#map);
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: `&copy; ${mapLink} Contributors`}).addTo(this.#map);
         this.#markers = L.layerGroup().addTo(this.#map);
     }
 
@@ -54,7 +54,7 @@
         for (const tag of tags) {
             L.marker([tag.latitude,tag.longitude], { icon: this.#defaultIcon })
                 .bindPopup(tag.name)
-                .addTo(this.#markers);  
+                .addTo(this.#markers);
         }
     }
 }

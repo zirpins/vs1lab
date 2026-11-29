@@ -21,13 +21,13 @@ Auf einem Entwicklungsrechner brauchen sie zur Lösung der Aufgaben verschiedene
     - Microsoft beschreibt Grundlagen zu [JavaScript in VS Code](https://code.visualstudio.com/docs/languages/javascript)
     - Die Erweiterung [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) ist sehr nützlich zur Entwicklung von HTML, CSS und clientseitigem JavaScript  
     - Für die Server-Entwicklung mit Node.js in VS Code empfehlen wir die Erweiterung [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-- Ein **[Web Browser](https://de.wikipedia.org/wiki/Webbrowser)** (nach Belieben [Chrome](https://en.wikipedia.org/wiki/Google_Chrome), [Firefox](https://en.wikipedia.org/wiki/Firefox), [Safari](https://en.wikipedia.org/wiki/Safari_(web_browser)), [Edge](https://en.wikipedia.org/wiki/Microsoft_Edge) etc.)
+- Ein **[Web Browser](https://de.wikipedia.org/wiki/Webbrowser)** (nach Belieben [Chrome](https://en.wikipedia.org/wiki/Google_Chrome), [Firefox](https://en.wikipedia.org/wiki/Mozilla_Firefox), [Safari](https://en.wikipedia.org/wiki/Safari_(web_browser)), [Edge](https://en.wikipedia.org/wiki/Microsoft_Edge) etc.)
 - Möglichst [**git**](https://git-scm.com) als **[Version Control System](https://de.wikipedia.org/wiki/Versionsverwaltung)** (VCS)
 
 Ab der dritten Aufgabe kommen folgende Frameworks hinzu:
 
 - [**Node.js Plattform**](https://nodejs.org) (inkl. npm)
-- [**Express Framework**](http://expressjs.com) (inkl. Express-Generator)
+- [**Express Framework**](https://expressjs.com) (inkl. Express-Generator)
 
 Alle Komponenten sind auf den Poolrechnern (LI 137) vorhanden. Sie können aber auch leicht selbst auf dem eigenen Rechner installiert werden. Alle Werkzeuge sind natürlich kostenfrei erhältlich.
 
@@ -42,4 +42,5 @@ Die Laborübungen umfassen vier Teilaufgaben:
 
 ## Beispiele
 
-Für einige weitere Vorlesungsthemen gibt es [praktische Code-Beispiele](Beispiele).
+Für einige weitere Vorlesungsthemen gibt es [praktische Code-Beispiele](Beispiele)
+

@@ -11,8 +11,8 @@ Aktualisieren sie zunächst das Github Repository [https://github.com/zirpins/vs
 ```bash
 cd ~/git/vs1lab # wechsle in das git Verzeichnis
 git checkout master # wechsle in den Hauptzweig (eigene Änderungen vorher mit 'commit' sichern)
-git pull # lade Aktualisierungen herunter
-git checkout dev # wechsle wieder in den eigenen Branch
+git pull --ff-only upstream master # lade Aktualisierungen aus dem Original-Repository (Upstream) herunter
+git checkout <ihr-branch> # wechsle wieder in den eigenen Branch (Name wie in Aufgabe 1)
 git merge master # übernehme mögliche Änderungen aus dem Hauptzweig (Daumen drücken, dass es keine Konflikte gibt, sonst manuell mit eigenen Änderungen zusammenführen)
 ```
 
@@ -58,15 +58,15 @@ Die CSS Datei aus Aufgabe 1 muss auch angepasst werden, um die Kartendarstellung
 Fügen Sie folgende **neue Regel** in die CSS Datei ein:
 
 ```CSS
-#map { 
+#map {
    height: 500px;
  }
 ```
 
 ### 2.1.4 Javascript testen
 
-  Nun können sie testen, ob die Vorbereitung erfolgreich war. Öffnen Sie die Datei `Aufgabe2/gta_v2/public/index.html` im **Browser**. Es sollte ein **Alert-Fenster** erscheinen. Dadurch sehen sie, dass das zugehörige Skript ausgeführt wird. 
-  
+  Nun können sie testen, ob die Vorbereitung erfolgreich war. Öffnen Sie die Datei `Aufgabe2/gta_v2/public/index.html` im **Browser**. Es sollte ein **Alert-Fenster** erscheinen. Dadurch sehen sie, dass das zugehörige Skript ausgeführt wird.
+
   Sie sollten auch die **JavaScript Konsole** im Browser öffnen und auf Fehler prüfen.
 
 ## 2.2. Teilaufgaben
@@ -92,7 +92,7 @@ Ergänzen sie ihre `updateLocation`-Funktion wie folgt:
 
 - Rufen sie die Funktionen `initMap` und `updateMarkers` mit den aktuellen Koordinaten auf. Daraufhin wird die Karte in Ihrer App angezeigt.
 - Suchen sie im DOM das **Image Element** auf der Webseite.
-- Löschen Sie sowohl das `<img>`-Element als auch das `<p>`-Element für die Beschriftung mithilfe des DOM (nicht in der HTML Datei). Dadurch wird der *Platzhalter* zur anfänglich Darstellung der Karte auf der Webseite wieder entfernt.
+- Löschen Sie sowohl das `<img>`-Element als auch das `<span>`-Element für die Beschriftung mithilfe des DOM (nicht in der HTML Datei). Dadurch wird der *Platzhalter* zur anfänglich Darstellung der Karte auf der Webseite wieder entfernt.
 
 ## Checkliste
 
@@ -112,4 +112,4 @@ Zur Übersicht folgen noch mal alle Anforderungen in kompakter Form als Checklis
 
 - [ ] `updateLocation`-Funktion ergänzen
   - [ ] Funktionen `initMap` und `updateMarkers` aufrufen
-  - [ ] `img` und `p`-Elemente mit DOM-Funktionen entfernen
+  - [ ] `img`- und `span`-Elemente mit DOM-Funktionen entfernen

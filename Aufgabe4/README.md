@@ -58,7 +58,7 @@ Demonstrieren sie alle Routen Ihrer REST API mit einem REST Client Ihrer Wahl. Z
 
 #### Tipps zur Verarbeitung von JSON im Express Server
 
-Die Vorverarbeitung des HTTP-Requests erfolgt mit einer in Express enthaltenen Middleware, die mit `express.json()` bereitgestellt wird (zu sehen in `./app.js`). Der Request muss den Header `Content-Type: application/json` enthalten. Der JSON-Inhalt lässt sich dann aus dem [Body des Request Objekts](http://expressjs.com/de/4x/api.html#req.body) entnehmen.
+Die Vorverarbeitung des HTTP-Requests erfolgt mit einer in Express enthaltenen Middleware, die mit `express.json()` bereitgestellt wird (zu sehen in `./app.js`). Der Request muss den Header `Content-Type: application/json` enthalten. Der JSON-Inhalt lässt sich dann aus dem [Body des Request Objekts](https://expressjs.com/en/4x/api/request/#reqbody) entnehmen.
 
 ### 4.2.2 Clientseite (Browser)
 
@@ -73,10 +73,8 @@ Die Formulare für die Eingabe und das Filtern von Tags können grundsätzlich b
 Der AJAX-Aufruf soll mit der **Fetch API** realisiert werden (siehe entsprechende Folien). Verwenden sie bitte kein JQuery und auch nicht `XMLHttpRequest`.
 
 - Für das **Tagging Formular** soll der Aufruf *asynchron* ablaufen und die Daten per *HTTP POST* in *JSON Format* an den Server senden.
-  - Tipp 1: Sie können hier den serverseitigen *GeoTag Konstruktor* aus Aufgabe 3
-    im Client Skript wiederverwenden.
-  - Tipp 2: spezifizieren sie einen geeigneten *MIME-Type* für JSON im
-    HTTP-Header `Content-Type`, damit der Server den Inhalt erkennt.
+  - Tipp 1: Sie können hier den serverseitigen *GeoTag Konstruktor* aus Aufgabe 3 im Client Skript wiederverwenden.
+  - Tipp 2: spezifizieren sie einen geeigneten *MIME-Type* für JSON im HTTP-Header `Content-Type`, damit der Server den Inhalt erkennt.
 - Für das **Discovery Formular** soll der Aufruf auch *asynchron* ablaufen aber per *HTTP GET* mit *Query Parametern* erfolgen.
 
 #### Weitere Funktionen
@@ -117,44 +115,25 @@ Zur Übersicht folgen noch mal alle Anforderungen in kompakter Form als Checklis
 ### 1. Teilaufgabe: Server-Erweiterung
 
 - [ ] Neue **Routen** realisieren (`./routers/index.js`)
-  - [ ] GET `/api/geotags`
-    - [ ] Filterbar nach Suchbegriff und Location
-  - [ ] POST `/api/geotags`
-    - [ ] *Response:* neuer GeoTag, URL im Header, HTTP Response Code 201
+  - [ ] GET `/api/geotags` – filterbar nach Suchbegriff und Location
+  - [ ] POST `/api/geotags` – neuer GeoTag, URL im Header, HTTP Response Code 201
   - [ ] GET `/api/geotags/:id`
-  - [ ] PUT `/api/geotags/:id`
-    - [ ] *Response:* aktualisierter GeoTag
-  - [ ] DELETE `/api/geotags/:id`
-    - [ ] *Response:* gelöschter GeoTag
-- [ ] **Servermodule erweitern**
-  - [ ] Klasse `InMemoryGeoTagStore` mit Primärschlüsseln für GeoTags
-- [ ] Backend **Demonstrator** mit **generischem HTTP-Client**
-  - [ ]  **Lebenszyklus** für GeoTag vorführen: Erstellen, Auslesen, Ändern, Suchen, Löschen
+  - [ ] PUT `/api/geotags/:id` – Response: aktualisierter GeoTag
+  - [ ] DELETE `/api/geotags/:id` – Response: gelöschter GeoTag
+- [ ] **Servermodule erweitern**: Klasse `InMemoryGeoTagStore` mit Primärschlüsseln für GeoTags
+- [ ] Backend **Demonstrator** mit **generischem HTTP-Client**: Lebenszyklus für GeoTag vorführen (Erstellen, Auslesen, Ändern, Suchen, Löschen)
 
 ### 2. Teilaufgabe: Client-Erweiterung
 
-- [ ] **Formularauswertung** ändern
-  - [ ] **Event-Listener** für beide Formulare registrieren
-  - [ ] **Absenden** der Formulare verhindern
-  - [ ] **Formular-Validierung** bleibt erhalten
+- [ ] **Formularauswertung** ändern: Event-Listener für beide Formulare registrieren, Absenden verhindern und Formularvalidierung erhalten
 - [ ] **AJAX-Aufrufe** per **Fetch API** hinzufügen
-  - [ ] Aufruf im **Tagging Formular** *asynchron*
-    - [ ] *HTTP POST* mit Body in *JSON Format*
-  - [ ] Aufruf im **Discovery Formular** *asynchron*
-    - [ ] *HTTP GET* mit *Query Parametern* 
-- [ ] **Anzeigeaktualisierung** realisieren
-  - [ ] **Ergebnisliste** aktualisieren
-  - [ ] **Karte** aktualisieren
+  - [ ] Tagging: asynchroner HTTP POST mit JSON-Body
+  - [ ] Discovery: asynchroner HTTP GET mit Query Parametern
+- [ ] **Anzeigeaktualisierung** realisieren: Ergebnisliste und Karte aktualisieren
 
 ### Zusatzaufgabe: Pagination
 
-- [ ] **HTTP-Endpunkte** (Routen) im Server mit Paging-Unterstützung
-  - [ ] Abfrage von Seiten/Bereichen der Ergebnisliste
-  - [ ] Demonstration mit generischem HTTP Client
-- [ ] **Paging-Ergebnisliste** im Client
-  - [ ] Anfangs erscheinen alle GeoTags (in der Nähe) als Seitenmenge
-  - [ ] Paging Widget im Client unter Ergebnisliste
-    - [ ] Vor- und Zurückblättern von Seiten
-    - [ ] Kein Blättern vor/nach der ersten/letzten Seite
-  - [ ] Discovery und Tagging Formulare ändern Seitenmenge
-  - [ ] Client lädt immer nur eine Seite vom Server
+- [ ] HTTP-Endpunkte im Server mit Paging-Unterstützung; Abfrage von Seiten/Bereichen demonstrieren
+- [ ] Paging-Ergebnisliste im Client mit Vor-/Zurückblättern und ohne Navigation außerhalb der ersten/letzten Seite
+- [ ] Discovery- und Tagging-Formulare ändern die Seitenmenge
+- [ ] Client lädt immer nur eine Seite vom Server
