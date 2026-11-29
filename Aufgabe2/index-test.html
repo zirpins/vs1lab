@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<!-- File origin: VS1LAB A1a -->
+
+<html lang="en">
+
+<head>
+    <!-- Leaflet CSS and JavaScript (in this order) -->
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Tagging App – Aufgabe 1</title>
+    <style>
+        /*
+    File origin: VS1LAB A1b  
+
+    CSS style is BEM. Classes used for CSS, IDs for JavaScript querying (future use).
+    CSS variables used for clarity and themability (e.g. through SSR). 
+    Inherited box sizing used for ease of including 3rd party content-box components.
+    */
+
+    /* Global styling*/
+
+    html {
+    box-sizing: border-box;
+    }
+
+    * {
+    margin: 0;
+    padding: 0;
+
+    /* This approach prevents issues with 3rd party content-box components */
+    box-sizing: inherit;
+    }
+
+
+    /* Variables (example: see declaration for "a" below) */
+
+    :root {
+    --link-color: #00B7FF;
+    --background-color: #efefef;
+    --border-color: #cdcdcd;
+    --gray-color: #666;
+    }
+
+
+    /* HTML element styles */
+
+    body {
+    font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    }
+
+    a {
+    color: var(--link-color);
+    }
+
+    /* ### TODO ### Styles for other HTML elements */
+
+
+
+    /* Grid styles (no changes required) */
+
+    .row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    }
+
+    .col-1 {
+    width: calc(8.33% - 1rem);
+    }
+
+    .col-2 {
+    width: calc(16.66% - 1rem);
+    }
+
+    .col-3 {
+    width: calc(25% - 1rem);
+    }
+
+    .col-4 {
+    width: calc(33.33% - 1rem);
+    }
+
+    .col-5 {
+    width: calc(41.66% - 1rem);
+    }
+
+    .col-6 {
+    width: calc(50% - 1rem);
+    }
+
+    .col-7 {
+    width: calc(58.33% - 1rem);
+    }
+
+    .col-8 {
+    width: calc(66.66% - 1rem);
+    }
+
+    .col-9 {
+    width: calc(75% - 1rem);
+    }
+
+    .col-10 {
+    width: calc(83.33% - 1rem);
+    }
+
+    .col-11 {
+    width: calc(91.66% - 1rem);
+    }
+
+    .col-12 {
+    width: calc(100% - 1rem);
+    }
+
+
+    /* ### TODO ### Styles for Header Component */
+
+    .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    }
+    .header__image { 
+    width: 2.5rem; height: 2.5rem; object-fit: contain; 
+    }
+
+    .header__title { 
+    font-size: 2rem; 
+    }
+
+    /* ### TODO ### Styles for Main Component */
+
+    .main {
+    display: flex;
+    }
+
+    .main__tagging, .main__discovery {
+    margin-top: 1rem;
+    padding: 1rem;
+    }
+
+    .main section h2 {
+    margin-bottom: 1rem;
+    }
+
+    /* ### TODO ### Styles for Tagging component */
+
+    .tagging fieldset {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    }
+
+    .tagging label { 
+    color: var(--gray-color); 
+    margin-top: 0.5rem;
+    }
+
+    .tagging input { 
+    margin-top: 0.25rem; 
+    padding: 0.5rem;
+    }
+
+    .tagging input[type="number"],
+    .tagging button {
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    color: var(--gray-color);
+    }
+
+    .tagging button {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    }
+
+
+    /* ### TODO ### Styles for Discovery component */
+
+    .discovery fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    padding: 1rem;
+    }
+
+    .discovery label {
+    color: var(--gray-color);
+    }
+
+    .discovery,
+    .discovery form { 
+    display: flex; 
+    flex-direction: column; 
+    }
+
+    .discovery input[type="submit"],
+    .discovery li {
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    }
+
+    .discovery input { 
+    margin-top: 0.5rem; 
+    padding: 0.5rem;
+    width: 12rem;
+    }
+
+    .discovery input[type="submit"] { 
+    margin-top: 1rem;
+    color: var(--gray-color);
+    }
+
+    .discovery__search, .discovery__wrapper {
+    display: flex;
+    gap: 1rem;
+    }
+
+    .discovery__wrapper {
+    margin-top: 2rem;
+    }
+
+    .discovery ul {
+    list-style-type: none;
+    }
+
+    .discovery li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--link-color);
+    }
+
+    .discovery__map {
+    display: flex;
+    flex-direction: column;
+    }
+
+    .discovery__map span {
+    margin-top: 0.25rem;
+    color: var(--gray-color);
+    }
+
+    .discovery__map img {
+    max-width: 100%;
+    }
+
+    /* ### TODO ### Styles for Footer Component */
+
+    .footer {
+    display: flex;
+    padding: 2rem;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    margin-top: auto;
+    }
+
+    #map {
+    height: 500px;
+    }
+
+    /* ### TODO ### Media Queries */
+
+    @media (width < 850px) {
+        .main { flex-direction: column; }
+    .discovery__wrapper { flex-direction: column; }
+
+    [class*="col-"] { width: 100%; }
+    }
+
+
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./images/location.png" class="header__image" alt="an image of a map and location">
+        <h1 class="header__title">GeoTagApp</h1>
+        <nav class="header__navigation">
+            <a href="#">About</a> | <a href="#">Help</a> | <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="main row">
+        <section class="main__tagging tagging col-3">
+            <h2>Tagging</h2>
+
+            <!-- ############### VS1Lab 1a Form 1 Start -->
+            <form id="tag-form" action="/tagging" method="post">
+
+                <!-- ... your code here ... -->
+                <fieldset>
+                    <legend>Add a new GeoTag</legend>
+                    
+                    <label for="taggingLatitude">Latitude:</label>
+                    <input id="taggingLatitude" name="latitude" type="number" value="48.97004" readonly />
+                    
+                    <label for="taggingLongitude">Longitude:</label>
+                    <input id="taggingLongitude" name="longitude" type="number" value="8.40326" readonly />
+                    
+                    <label for="name">Name:</label>
+                    <input id="name" name="name" type="text" pattern="[A-Za-z]{1,10}" placeholder="e.g. Central Berlin" 
+                                    maxlength="10"  required  />
+                    
+                    <label for="hashtag">Hashtag:</label>
+                    <input id="hashtag" name="hashtag" type="text" pattern="#[A-Za-z]{1,10}" 
+                                    placeholder="z.B. #ber" maxlength="11" />
+                    
+                    <button type="submit">Add Tag</button>
+                </fieldset>
+            </form>
+            <!-- ############### VS1Lab 1a Form 1 End -->
+
+        </section>
+
+        <section class="main__discovery discovery col-9">
+            <h2 class="discovery__title">Discovery</h2>
+
+            <!-- ############### VS1Lab 1a Form 2 Start -->
+            <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
+
+                <!-- ... your code here ... -->
+                <fieldset>
+                    <legend>Search</legend>
+                    
+                    <label for="search">Search term or keywords:</label> 
+                    <input id="search" name="search" type="text" placeholder="e.g. Berlin" />
+                    
+                    <!-- Versteckte Felder für Latitude und Longitude-->
+                    <input id="discoveryLatitude" name="latitude" type="hidden" value="" />
+                    <input id="discoveryLongitude" name="longitude" type="hidden" value="" />
+                    
+                    <input type="submit" value="Search" />
+                
+                </fieldset>
+            </form>
+            <!-- ############### VS1Lab 1a Form 2 End -->
+
+            <div class="discovery__wrapper row">
+                <div class="discovery__taglist col-6">
+                    <ul class="discovery__results" id="discoveryResults" >
+                        <li>Castle (49.01379, 8.404435) #sight</li>
+                        <li>IWI (49.01379, 8.390071) #edu</li>
+                    </ul>
+                </div>
+
+                <div id="map" class="discovery__map col-6">
+                    <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
+                    <span>Result map</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>(c) 2026 HKA_IWI_VSYS</span>
+    </footer>
+
+    <!-- Load JavaScripts
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script>
+                // File origin: VS1LAB A2
+
+        /* eslint-disable no-unused-vars */
+
+        // This script is executed when the browser loads index.html.
+
+        // "console.log" writes to the browser's console.
+        // The console window must be opened explicitly in the browser.
+        // Try to find this output in the browser...
+        console.log("The geoTagging script is going to start...");
+
+        // Here the API used for geolocations is selected
+        // The following declaration is a 'mockup' that always works and returns a fixed position.
+        let GEOLOCATION_API = {
+            getCurrentPosition(onsuccess) {
+                onsuccess({
+                    "coords": {
+                        "latitude": 49.013790,
+                        "longitude": 8.390071,
+                        "altitude": null,
+                        "accuracy": 39,
+                        "altitudeAccuracy": null,
+                        "heading": null,
+                        "speed": null
+                    },
+                    "timestamp": 1775140116396
+                });
+            }
+        };
+
+        // This is the real API.
+        // If there are problems with it, comment out the line.
+        GEOLOCATION_API = navigator.geolocation;
+
+        /**
+         * A class to help using the HTML5 Geolocation API.
+         */
+        class LocationHelper {
+            // Location values for latitude and longitude are private properties to protect them from changes.
+            #latitude = '';
+
+            /**
+             * Getter method allows read access to privat location property.
+             */
+            get latitude() {
+                return this.#latitude;
+            }
+
+            #longitude = '';
+
+            get longitude() {
+                return this.#longitude;
+            }
+
+        /**
+            * Create LocationHelper instance if coordinates are known.
+            * @param {string} latitude
+            * @param {string} longitude
+            */
+        constructor(latitude, longitude) {
+            this.#latitude = (parseFloat(latitude)).toFixed(5);
+            this.#longitude = (parseFloat(longitude)).toFixed(5);
+        }
+
+            /**
+             * The 'findLocation' method requests the current location details through the geolocation API.
+             * It is a static method that should be used to obtain an instance of LocationHelper.
+             * Throws an exception if the geolocation API is not available.
+             * @param {*} callback a function that will be called with a LocationHelper instance as parameter, that has the current location details
+             */
+            static findLocation(callback) {
+                const geoLocationApi = GEOLOCATION_API;
+
+                if (!geoLocationApi) {
+                    throw new Error("The GeoLocation API is unavailable.");
+                }
+
+                // Call to the HTML5 geolocation API.
+                // Takes a first callback function as argument that is called in case of success.
+                // Second callback is optional for handling errors.
+                // These callbacks are given as arrow function expressions.
+                geoLocationApi.getCurrentPosition((location) => {
+                    // Create and initialize LocationHelper object.
+                    const helper = new LocationHelper(location.coords.latitude, location.coords.longitude);
+                    // Pass the locationHelper object to the callback.
+                    callback(helper);
+                }, (error) => {
+                alert(error.message)
+                });
+            }
+        }
+
+        /**
+         * A class to help using the Leaflet map service.
+         */
+        class MapManager {
+
+            #map
+            #markers
+
+            /**
+            * Initialize a Leaflet map
+            * @param {number} latitude The map center latitude
+            * @param {number} longitude The map center longitude
+            * @param {number} zoom The map zoom, defaults to 18
+            */
+            initMap(latitude, longitude, zoom = 18) {
+                // set up dynamic Leaflet map
+                this.#map = L.map('map').setView([latitude, longitude], zoom);
+                const mapLink = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+                L.tileLayer(
+                    'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: `&copy; ${mapLink} Contributors`}).addTo(this.#map);
+                this.#markers = L.layerGroup().addTo(this.#map);
+            }
+
+            /**
+            * Update the Markers of a Leaflet map
+            * @param {number} latitude The map center latitude
+            * @param {number} longitude The map center longitude
+            * @param {{latitude, longitude, name}[]} tags The map tags, defaults to just the current location
+            */
+            updateMarkers(latitude, longitude, tags = []) {
+                // delete all markers
+                this.#markers.clearLayers();
+                L.marker([latitude, longitude])
+                    .bindPopup("Your Location")
+                    .addTo(this.#markers);
+                for (const tag of tags) {
+                    L.marker([tag.latitude,tag.longitude])
+                        .bindPopup(tag.name)
+                        .addTo(this.#markers);
+                }
+            }
+        }
+
+        /**
+         * TODO: 'updateLocation'
+         * A function to retrieve the current location and update the page.
+         * It is called once the page has been fully loaded.
+         */
+        // ... your code here ...
+
+        function updateLocation() {
+            LocationHelper.findLocation((helper) => {
+                const lat = helper.latitude;
+                const lon = helper.longitude;
+
+                // Teilaufgabe 1: Koordinaten in beide Formulare eintragen
+                document.getElementById("taggingLatitude").value = lat;
+                document.getElementById("taggingLongitude").value = lon;
+                document.getElementById("discoveryLatitude").value = lat;
+                document.getElementById("discoveryLongitude").value = lon;
+
+                // Teilaufgabe 2: Karte anzeigen
+                const mapManager = new MapManager();
+                mapManager.initMap(lat, lon);
+                mapManager.updateMarkers(lat, lon);
+
+                // Platzhalter per DOM entfernen
+                document.getElementById("mapView").remove();
+                document.querySelector("#map span").remove();
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", updateLocation);
+
+
+
+        // Wait for the page to fully load its DOM content, then call updateLocation
+        document.addEventListener("DOMContentLoaded", () => {
+            alert("Please change the script 'geotagging.js'");
+
+        });
+    </script>
+
+</body>
+
+</html>
