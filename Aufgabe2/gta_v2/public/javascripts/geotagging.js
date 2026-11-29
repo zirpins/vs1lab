@@ -142,11 +142,12 @@ class MapManager {
 // ... your code here ...
 
 function updateLocation() {
+    //aktuelle Position bestimmen
     LocationHelper.findLocation((helper) => {
         const lat = helper.latitude;
         const lon = helper.longitude;
 
-        // Teilaufgabe 1: Koordinaten in beide Formulare eintragen
+        // Teilaufgabe 1: Koordinaten in beide Formulare eintragen (versteckte durch value= auch gefunden)
         document.getElementById("taggingLatitude").value = lat;
         document.getElementById("taggingLongitude").value = lon;
         document.getElementById("discoveryLatitude").value = lat;
