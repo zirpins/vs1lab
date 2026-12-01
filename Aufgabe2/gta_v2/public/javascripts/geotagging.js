@@ -163,7 +163,6 @@ function updateLocation() {
         document.getElementById("mapView").remove();
         // Entferne den Hinweistext auf der Karte
         document.querySelector ("#map span").remove();
-   
     });
 }
 
