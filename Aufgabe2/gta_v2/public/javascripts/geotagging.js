@@ -143,17 +143,25 @@ class MapManager {
 function updateLocation() {
     const mapManager = new MapManager();
 
+    // Rufe die Methode findLocation quf, um die aktuelle Position zu ermitteln und die Seite zu aktualisieren.
     LocationHelper.findLocation((location) => {
+
+        // Update die HTML-Elemente mit den aktuellen Koordinaten
         document.getElementById("latitude").textContent = location.latitude;
         document.getElementById("longitude").textContent = location.longitude;
 
+        // Setze die Werte der Input-Felder für die Entdeckungskoordinaten
         document.getElementById("discoveryLatitude").value = location.latitude;
         document.getElementById("discoveryLongitude").value = location.longitude;
-
+        
+        // Initialisiere die Karte mit dem Standort als mittelpunkt
         mapManager.initMap(location.latitude, location.longitude);
+        // Aktualisiere die Marker auf der Karte mit dem aktuellen Standort
         mapManager.updateMarkers(location.latitude, location.longitude);
 
+        // Vorgegebene Karte entfernen
         document.getElementById("mapView").remove();
+        // Entferne den Hinweistext auf der Karte
         document.querySelector ("#map span").remove();
    
     });
