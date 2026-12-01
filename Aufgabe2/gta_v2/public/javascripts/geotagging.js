@@ -109,7 +109,7 @@ class MapManager {
         this.#map = L.map('map').setView([latitude, longitude], zoom);
         var mapLink = '<a href="http://openstreetmap.org">OpenStreetMap</a>';
         L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            'http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; ' + mapLink + ' Contributors'}).addTo(this.#map);
         this.#markers = L.layerGroup().addTo(this.#map);
     }
@@ -145,7 +145,7 @@ function updateLocation() {
         const latitude = helper.latitude;
         const longitude = helper.longitude;
 
-        // Teilaufgabe 1: Koordinaten in die Formulare schreiben
+        // Koordinaten in die Formulare schreiben
         // Tagging-Formular (sichtbare, readonly Felder)
         document.getElementById("latitude").value = latitude;
         document.getElementById("longitude").value = longitude;
@@ -153,12 +153,12 @@ function updateLocation() {
         document.getElementById("discoveryLatitude").value = latitude;
         document.getElementById("discoveryLongitude").value = longitude;
 
-        // Teilaufgabe 2: Karte darstellen
+        // Karte darstellen
         const mapManager = new MapManager();
         mapManager.initMap(latitude, longitude);
         mapManager.updateMarkers(latitude, longitude);
 
-        // Platzhalter (Bild und Beschriftung) per DOM entfernen
+        // img und span per DOM entfernen
         const mapView = document.getElementById("mapView");
         if (mapView) {
             const caption = mapView.parentElement.querySelector("span");
