@@ -30,7 +30,7 @@ var GEOLOCATION_API = {
 
 // This is the real API.
 // If there are problems with it, comment out the line.
-GEOLOCATION_API = navigator.geolocation;
+ GEOLOCATION_API = navigator.geolocation;
 
 /**
   * A class to help using the HTML5 Geolocation API.
@@ -135,13 +135,35 @@ class MapManager {
 }
 
 /**
- * TODO: 'updateLocation'
+ * 'updateLocation'
  * A function to retrieve the current location and update the page.
  * It is called once the page has been fully loaded.
  */
-// ... your code here ...
+function updateLocation() {
+    LocationHelper.findLocation((location) => {
+        const latitude = location.latitude;
+        const longitude = location.longitude;
+
+        // Write the coordinates to the tagging form
+        document.getElementById("latitude").value = latitude;
+        document.getElementById("longitude").value = longitude;
+
+        // Write the coordinates to the hidden fields of the discovery form
+        document.getElementById("discovery_latitude").value = latitude;
+        document.getElementById("discovery_longitude").value = longitude;
+
+        // Remove the placeholder image and its caption (a span in our HTML)
+        document.getElementById("mapView").remove();
+        document.querySelector("#map > span").remove();
+
+        // Show the map with a marker at the current location
+        const mapManager = new MapManager();
+        mapManager.initMap(latitude, longitude);
+        mapManager.updateMarkers(latitude, longitude);
+    });
+}
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
-    alert("Please change the script 'geotagging.js'");
+    updateLocation();
 });
