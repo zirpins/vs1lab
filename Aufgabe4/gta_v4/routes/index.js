@@ -51,7 +51,9 @@ router.get('/', (req, res) => {
  * Requests contain the fields of the Discovery form as query.
  * (https://expressjs.com/en/4x/api/request/#reqquery)
  *
- * As a response, an array with Geo Tag objects is rendered as JSON.
+ * As a response, a collection of Geo Tag objects is rendered as JSON.
+ * (The JSON structure of the collection, e.g. a plain array or an object with
+ * additional information, is up to you. Client and server must agree on it.)
  * If 'searchterm' is present, it will be filtered by search term.
  * If 'latitude' and 'longitude' are available, it will be further filtered based on radius.
  */

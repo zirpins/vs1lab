@@ -14,6 +14,8 @@ Die Aufgabe vertieft die asynchrone Programmierung mit **Event-Listener** und **
 
 ### 4.1.1 Vorherige Lösungen übernehmen
 
+Aktualisieren sie zunächst das Github Repository [https://github.com/zirpins/vs1lab](https://github.com/zirpins/vs1lab) wie in Aufgabe 3 beschrieben (`git pull --ff-only upstream master` im Hauptzweig, danach den eigenen Branch aktualisieren).
+
 Grundsätzlich benötigen sie als Ausgangspunkt für Aufgabe 4 eine Kopie der Lösung von Aufgabe 3. Die allgemeinen Teile des Systems sind schon im Ordner von Aufgabe 4 enthalten. Sie müssen nun noch die individuellen Teile ihrer Lösung kopieren. Gehen sie wie folgt vor:
 
 1. Kopieren Sie das Stylesheet `Aufgabe1/gta_v1/public/stylesheets/style.css` aus Aufgabe 1 nach `Aufgabe4/gta_v4/public/stylesheets/style.css`.
@@ -37,13 +39,13 @@ Die Umstellung auf AJAX-Aufrufe und REST Schnittstelle betrifft Client- und Serv
 
 ### 4.2.1 Serverseite (Node.js)
 
-Für die REST-Schnittstelle auf der Serverseite kann das Skript `./routers/index.js` weiterentwickelt werden. Hier müssen neue Routen für die AJAX-Aufrufe erstellt werden. Details zu den REST Endpunkten finden sie in der Dokumentation des Templates. Möglicherweise müssen Sie auch die Klasse `InMemoryGeoTagStore` aus der Datei `./models/geotag-store.js` erweitern, um eindeutige Keys (Primärschlüssel) für GeoTags zu unterstützen.
+Für die REST-Schnittstelle auf der Serverseite kann das Skript `./routes/index.js` weiterentwickelt werden. Hier müssen neue Routen für die AJAX-Aufrufe erstellt werden. Details zu den REST Endpunkten finden sie in der Dokumentation des Templates. Möglicherweise müssen Sie auch die Klasse `InMemoryGeoTagStore` aus der Datei `./models/geotag-store.js` erweitern, um eindeutige Keys (Primärschlüssel) für GeoTags zu unterstützen.
 
 #### Neue Routen der REST Schnittstelle
 
 `tl;dr` Erstellen Sie eine komplette REST-API für GeoTags. Realisieren Sie zwei Routen zum Anlegen neuer Ressourcen und zur Suche auf einer Container Ressource mit URI `/api/geotags/` sowie drei Routen für das Lesen, Ändern und Löschen einzelner Ressourcen mit URI `/api/geotags/<id>`. Demonstrieren Sie alle Routen mit einem generischen REST-Client.
 
-In einer *REST-konformen API* besitzen Ressourcen eines Typs (also z.B. GeoTag) eine *Container-Ressource*, die im URI-Pfad nach dem Plural der Ressource benannt ist (also z.B. `/api/geotags`). Das Erzeugen einer neuen Ressourcen-Instanz erfolgt dann per HTTP-Operation `POST` auf die Adresse der Container Ressource, wobei eine Beschreibung der neuen Ressource als JSON gesendet wird. Das Auslesen aller Ressourcen-Instanzen als JSON Liste erfolgt durch HTTP-Operation `GET` auf die Adresse der Container Ressource. Durch Übergabe eines Filters (z.B. Suchbegriff oder Radius) als URL-Parameter kann eine Suche repräsentiert werden. Realisieren sie zwei entsprechende Routen.
+In einer *REST-konformen API* besitzen Ressourcen eines Typs (also z.B. GeoTag) eine *Container-Ressource*, die im URI-Pfad nach dem Plural der Ressource benannt ist (also z.B. `/api/geotags`). Das Erzeugen einer neuen Ressourcen-Instanz erfolgt dann per HTTP-Operation `POST` auf die Adresse der Container Ressource, wobei eine Beschreibung der neuen Ressource als JSON gesendet wird. Das Auslesen aller Ressourcen-Instanzen als Sammlung (Collection) im JSON-Format erfolgt durch HTTP-Operation `GET` auf die Adresse der Container Ressource. Die genaue JSON-Struktur der Sammlung (z.B. ein einfaches Array oder ein Objekt mit zusätzlichen Angaben) ist Ihnen überlassen; Client und Server müssen sie gemeinsam verwenden. Durch Übergabe eines Filters (z.B. Suchbegriff oder Radius) als URL-Parameter kann eine Suche repräsentiert werden. Realisieren sie zwei entsprechende Routen.
 
 Einzelne Ressourcen-Instanzen sind in einer REST-API über eine individuelle URI direkt zugreifbar. Diese Adresse folgt meist dem Schema `<Container-Ressource>/<Ressourcen-ID>` (also z.B. `/api/geotags/123`). Beim Erzeugen einer neuen Ressourcen-Instanz per `POST` sollte am Ende deren URI im `Location` HTTP-Header zurückgesendet werden. Der HTTP Response Code ist `201` (Created).
 
@@ -51,7 +53,7 @@ In einer REST-API können einzelne Ressourcen-Instanzen über ihre individuelle 
 
 Für das Testen der REST API stehen generische Clients zur Verfügung. Damit können beliebige HTTP Aufrufe spezifiziert und durchgeführt werden. Solche Clients sind in den meisten IDEs, als Browser Plugins oder eigenständige Tools verfügbar. Beliebte Beispiele sind:
 
-- **curl** für Konsole/Terminal [https://curl.haxx.se](https://curl.haxx.se)
+- **curl** für Konsole/Terminal [https://curl.se](https://curl.se)
 - **REST Client** für Visual Studio Code [https://marketplace.visualstudio.com](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
 
 Demonstrieren sie alle Routen Ihrer REST API mit einem REST Client Ihrer Wahl. Zeigen sie dazu den Lebenszyklus eines GeoTags (Erstellen, Auslesen, Ändern, Suchen, Löschen).
@@ -116,7 +118,7 @@ Zur Übersicht folgen noch mal alle Anforderungen in kompakter Form als Checklis
 
 ### 1. Teilaufgabe: Server-Erweiterung
 
-- [ ] Neue **Routen** realisieren (`./routers/index.js`)
+- [ ] Neue **Routen** realisieren (`./routes/index.js`)
   - [ ] GET `/api/geotags`
     - [ ] Filterbar nach Suchbegriff und Location
   - [ ] POST `/api/geotags`
