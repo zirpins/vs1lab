@@ -25,8 +25,52 @@
  */
 class InMemoryGeoTagStore{
 
-    // TODO: ... your code here ...
+    #geoTags;
 
+    constructor() {
+        this.#geoTags = [];
+    }
+
+    addGeoTag(geoTag) {
+        this.#geoTags.push(geoTag);
+    }
+    
+    removeGeoTag(name) {
+        this.#geoTags = this.#geoTags.filter(tag => tag.name !== name);
+    }
+
+    getNearbyGeoTags(location, radius) {
+        return this.#geoTags.filter(tag => {
+            const distance = this.#calculateDistance(location.latitude, location.longitude, tag.latitude, tag.longitude);
+            return distance <= radius;
+        });
+
+    }
+
+    searchNearbyGeoTags(location, radius, keyword) {
+        return this.getNearbyGeoTags(location, radius).filter(tag => {
+            const lowerKeyword = keyword.toLowerCase();
+            return tag.name.toLowerCase().includes(lowerKeyword);
+        });
+    }
+    
+    #calculateDistance(lat1, lon1, lat2, lon2) {
+        const radius_of_earth = 6371; 
+
+        const delta_lat = this.#degreesToRadians(lat2 - lat1);
+        const delta_lon = this.#degreesToRadians(lon2 - lon1);
+
+        const a = Math.sin(delta_lat / 2) ** 2 +
+                  Math.cos(this.#degreesToRadians(lat1)) * Math.cos(this.#degreesToRadians(lat2)) *
+                  Math.sin(delta_lon / 2) ** 2;
+        const c = 2 * Math.asin(Math.sqrt(a));
+        
+        return radius_of_earth * c;
+    }   
+
+    #degreesToRadians(degrees) {
+        return degrees * (Math.PI / 180);
+    }
 }
 
 module.exports = InMemoryGeoTagStore
