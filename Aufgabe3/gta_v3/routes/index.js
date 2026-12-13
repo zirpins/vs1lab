@@ -36,6 +36,8 @@ const GeoTagExamples = require('../models/geotag-examples');
 const geotagStore = new GeoTagStore();
 GeoTagExamples.tagList.forEach(tag => {geotagStore.addGeoTag(new GeoTag(tag[0], tag[1], tag[2], tag[3]));});
 
+const SEARCH_RADIUS_KM = 10;
+
 /**
  * Route '/' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)
@@ -47,8 +49,9 @@ GeoTagExamples.tagList.forEach(tag => {geotagStore.addGeoTag(new GeoTag(tag[0], 
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', { taglist: [], latitude: '', longitude: '', searchterm: '' });
 });
+
 
 /**
  * Route '/tagging' for HTTP 'POST' requests.
@@ -67,6 +70,18 @@ router.get('/', (req, res) => {
 
 // TODO: ... your code here ...
 
+
+router.post('/tagging', (req, res) => {
+  const { name, latitude, longitude, hashtag } = req.body;
+
+  geotagStore.addGeoTag(new GeoTag(name, latitude, longitude, hashtag));
+
+  const location = { latitude: parseFloat(latitude), longitude: parseFloat(longitude) };
+  const taglist = geotagStore.getNearbyGeoTags(location, SEARCH_RADIUS_KM);
+
+  res.render('index', { taglist, latitude, longitude, searchterm: '' });
+});
+
 /**
  * Route '/discovery' for HTTP 'POST' requests.
  * (https://expressjs.com/en/4x/api/application/#apppost)
@@ -84,5 +99,17 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+  const { latitude, longitude, searchterm } = req.body;
+
+  const location = { latitude: parseFloat(latitude), longitude: parseFloat(longitude) };
+  const keyword = (searchterm || '').trim();
+
+  const taglist = keyword
+    ? geotagStore.searchNearbyGeoTags(location, SEARCH_RADIUS_KM, keyword)
+    : geotagStore.getNearbyGeoTags(location, SEARCH_RADIUS_KM);
+
+  res.render('index', { taglist, latitude, longitude, searchterm: keyword });
+});
 
 module.exports = router;
