@@ -30,6 +30,11 @@ const GeoTag = require('../models/geotag');
  */
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
+const GeoTagExamples = require('../models/geotag-examples');
+
+//populate the store with example
+const geotagStore = new GeoTagStore();
+GeoTagExamples.tagList.forEach(tag => {geotagStore.addGeoTag(new GeoTag(tag[0], tag[1], tag[2], tag[3]));});
 
 /**
  * Route '/' for HTTP 'GET' requests.
