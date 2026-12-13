@@ -134,11 +134,6 @@ class MapManager {
     }
 }
 
-/**
- * TODO: 'updateLocation'
- * A function to retrieve the current location and update the page.
- * It is called once the page has been fully loaded.
- */
 function updateLocation() {
     try {
         LocationHelper.findLocation((helper) =>  {
@@ -148,7 +143,6 @@ function updateLocation() {
         //discovery
         document.getElementById("discovery_latitude").value = helper.latitude;
         document.getElementById("discovery_longitude").value = helper.longitude;
-
         });
         // Initialize the map and update the markers with the current location
         let mapManager = new MapManager();
@@ -161,10 +155,6 @@ function updateLocation() {
         if (span) {
             span.remove();
         }
-
-
-
-        
     } catch (error) {
         alert(error.message);
     }
