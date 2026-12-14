@@ -1,5 +1,137 @@
-<!-- TODO: HTML AUS AUFGABE2 HIERHER KOPIEREN UND DIE BEISPIEL-EINTRÄGE DER DISCOVERY-LISTE MIT DEN FOLGENDEN ZEILEN ERSETZEN -->
+<!DOCTYPE html>
 
-<% if (taglist !== undefined) taglist.forEach(function(gtag) { %>
-    <li><%= gtag.name %> ( <%= gtag.latitude %>,<%= gtag.longitude %>) <%= gtag.hashtag %> </li>
-<% }); %>
+<!-- File origin: VS1LAB A3 (abgeleitet aus A2 index.html, Variante 2) -->
+
+<html lang="en">
+
+<head>
+    <!-- Leaflet CSS and JavaScript (in this order) -->
+    <!-- loads external leaflet map libraries, page metadata, title, and custom css styling -->
+    <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoTagApp</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<!-- displays top banner with the app logo, main title and navigation links-->
+<body>
+    <header class="header">
+        <img src="/images/location.png" class="header__image" alt="an image of a map and location">
+        <h1 class="header__title">GeoTagApp</h1>
+        <nav class="header__navigation">
+            <a href="#">About</a> | <a href="#">Help</a> | <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="row">
+            <!-- form to create and submit a new geotag-->
+            <section class="main__tagging tagging col-4">
+                <h2>Tagging</h2>
+
+                <form id="tag-form" action="/tagging" method="post">
+
+                    <fieldset>
+                        <legend>Add a new GeoTag</legend>
+
+                        <div class="form-group">
+                            <label for="latitude">Latitude:</label>
+                            <input id="latitude" name="latitude" type="number" step="any"
+                                value="<%= locals.latitude || '' %>" readonly>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="longitude">Longitude:</label>
+                            <input id="longitude" name="longitude" type="number" step="any"
+                                value="<%= locals.longitude || '' %>" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input id="name" name="name" type="text" placeholder="zB Schloss" maxlength="10"
+                                pattern="[A-Za-z]{1,10}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hashtag">Hashtag:</label>
+                            <input id="hashtag" name="hashtag" type="text" placeholder="zB #castle" maxlength="11"
+                                pattern="#[A-Za-z]{0,10}">
+                        </div>
+
+                        <button type="submit">
+                            Add Tag
+                        </button>
+                    </fieldset>
+
+                </form>
+
+            </section>
+
+            <!--search for existing Geotags and displays the results as a list alongside an interactive map-->
+            <section class="main__discovery discovery col-8">
+                <h2 class="discovery__title">Discovery</h2>
+
+                <!--submits a search keyword and hidden user coordinates to filter Geotags-->
+                <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
+                    <fieldset>
+                        <legend>Search</legend>
+                        <div class="form-group">
+
+                            <label for="searchterm">
+                                Search term or keywords:
+                            </label>
+                            <input id="searchterm" name="searchterm" type="text" placeholder="e.g. Karlsruhe">
+                        </div>
+                        <input type="hidden" id="discovery-latitude" name="latitude"
+                            value="<%= locals.latitude || '' %>">
+
+                        <input type="hidden" id="discovery-longitude" name="longitude"
+                            value="<%= locals.longitude || '' %>">
+                        <button type="submit">
+                            Search
+                        </button>
+                    </fieldset>
+                </form>
+
+                <!-- search results are passed as a JSON data list to the map container -->
+                <div class="discovery__wrapper row">
+                    <div class="discovery__taglist col-4">
+                        <ul class="discovery__results" id="discoveryResults">
+                            <% if (taglist !== undefined) taglist.forEach(function(gtag) { %>
+                                <li><%= gtag.name %> ( <%= gtag.latitude %>,<%= gtag.longitude %>) <%= gtag.hashtag %> </li>
+                            <% }); %>
+                        </ul>
+                    </div>
+
+                    <!-- data-tags: GeoTags als JSON-String fÃžr das Client-Skript (Teilaufgabe 3) -->
+                    <div id="map" class="discovery__map col-8" data-tags="<%= JSON.stringify(locals.taglist || []) %>">
+                        <img src="/images/mapview.jpg" alt="a map with locations" id="mapView" />
+                        <span>Result map</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+      <!-- copyright at the bottom of the page-->
+    <footer class="footer">
+        <span>(c) 2026 HKA_IWI_VSYS</span>
+    </footer>
+
+    <!-- loads first html body, then helper classes and then the main application -->
+    <!-- Load JavaScripts: erst die Klassen, dann das Startskript -->
+    <script src="/javascripts/location-helper.js"></script>
+    <script src="/javascripts/map-manager.js"></script>
+    <script src="/javascripts/geotagging.js"></script>
+</body>
+
+</html>
